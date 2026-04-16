@@ -1,0 +1,75 @@
+﻿paths:
+  /v1/admin/users:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users'
+  /v1/admin/users/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users~1{id}'
+  /v1/admin/users/{id}/suspend:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users~1{id}~1suspend'
+  /v1/admin/users/{id}/unsuspend:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users~1{id}~1unsuspend'
+  /v1/admin/users/{id}/ban:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users~1{id}~1ban'
+  /v1/admin/users/{id}/verify-email:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1users~1{id}~1verify-email'
+  /v1/admin/listings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings'
+  /v1/admin/listings/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings~1{id}'
+  /v1/admin/listings/{id}/approve:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings~1{id}~1approve'
+  /v1/admin/listings/{id}/reject:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings~1{id}~1reject'
+  /v1/admin/listings/{id}/suspend:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings~1{id}~1suspend'
+  /v1/admin/listings/{id}/reactivate:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1listings~1{id}~1reactivate'
+  /v1/admin/bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1bookings'
+  /v1/admin/bookings/statistics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1bookings~1statistics'
+  /v1/admin/bookings/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1bookings~1{id}'
+  /v1/admin/bookings/{id}/cancel:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1bookings~1{id}~1cancel'
+  /v1/admin/bookings/{id}/resolve-dispute:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1bookings~1{id}~1resolve-dispute'
+  /v1/admin/reviews:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1reviews'
+  /v1/admin/reviews/statistics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1reviews~1statistics'
+  /v1/admin/reviews/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1reviews~1{id}'
+  /v1/admin/reviews/{id}/flag:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1reviews~1{id}~1flag'
+  /v1/admin/reviews/{id}/unflag:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1reviews~1{id}~1unflag'
+  /v1/admin/payouts:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts'
+  /v1/admin/payouts/statistics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1statistics'
+  /v1/admin/payouts/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1{id}'
+  /v1/admin/payouts/{id}/approve:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1{id}~1approve'
+  /v1/admin/payouts/{id}/reject:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1{id}~1reject'
+  /v1/admin/payouts/{id}/process:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1{id}~1process'
+  /v1/admin/payouts/{id}/complete:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1payouts~1{id}~1complete'
+  /v1/admin/analytics/overview:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1analytics~1overview'
+  /v1/admin/analytics/revenue:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1analytics~1revenue'
+  /v1/admin/analytics/users:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1analytics~1users'
+  /v1/admin/analytics/bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1analytics~1bookings'
+  /v1/admin/analytics/export:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1analytics~1export'
+  /v1/admin/settings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1settings'
+  /v1/admin/settings/{key}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1settings~1{key}'
+  /v1/admin/settings/reset:
+    $ref: '../../swagger.yaml#/paths/~1v1~1admin~1settings~1reset'

@@ -1,0 +1,233 @@
+﻿openapi: 3.0.3
+info:
+  title: PearlHub API
+  version: 1.0.0
+  description: Domain-split API spec (auth, marketplace, provider, admin).
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Local development
+paths:
+  /v1/admin/users:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users'
+  /v1/admin/users/{id}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users~1{id}'
+  /v1/admin/users/{id}/suspend:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users~1{id}~1suspend'
+  /v1/admin/users/{id}/unsuspend:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users~1{id}~1unsuspend'
+  /v1/admin/users/{id}/ban:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users~1{id}~1ban'
+  /v1/admin/users/{id}/verify-email:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1users~1{id}~1verify-email'
+  /v1/admin/listings:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings'
+  /v1/admin/listings/{id}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings~1{id}'
+  /v1/admin/listings/{id}/approve:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings~1{id}~1approve'
+  /v1/admin/listings/{id}/reject:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings~1{id}~1reject'
+  /v1/admin/listings/{id}/suspend:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings~1{id}~1suspend'
+  /v1/admin/listings/{id}/reactivate:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1listings~1{id}~1reactivate'
+  /v1/admin/bookings:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1bookings'
+  /v1/admin/bookings/statistics:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1bookings~1statistics'
+  /v1/admin/bookings/{id}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1bookings~1{id}'
+  /v1/admin/bookings/{id}/cancel:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1bookings~1{id}~1cancel'
+  /v1/admin/bookings/{id}/resolve-dispute:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1bookings~1{id}~1resolve-dispute'
+  /v1/admin/reviews:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1reviews'
+  /v1/admin/reviews/statistics:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1reviews~1statistics'
+  /v1/admin/reviews/{id}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1reviews~1{id}'
+  /v1/admin/reviews/{id}/flag:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1reviews~1{id}~1flag'
+  /v1/admin/reviews/{id}/unflag:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1reviews~1{id}~1unflag'
+  /v1/admin/payouts:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts'
+  /v1/admin/payouts/statistics:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1statistics'
+  /v1/admin/payouts/{id}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1{id}'
+  /v1/admin/payouts/{id}/approve:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1{id}~1approve'
+  /v1/admin/payouts/{id}/reject:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1{id}~1reject'
+  /v1/admin/payouts/{id}/process:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1{id}~1process'
+  /v1/admin/payouts/{id}/complete:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1payouts~1{id}~1complete'
+  /v1/admin/analytics/overview:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1analytics~1overview'
+  /v1/admin/analytics/revenue:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1analytics~1revenue'
+  /v1/admin/analytics/users:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1analytics~1users'
+  /v1/admin/analytics/bookings:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1analytics~1bookings'
+  /v1/admin/analytics/export:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1analytics~1export'
+  /v1/admin/settings:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1settings'
+  /v1/admin/settings/{key}:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1settings~1{key}'
+  /v1/admin/settings/reset:
+    $ref: './domains/admin.yaml#/paths/~1v1~1admin~1settings~1reset'
+  /v1/provider/listings:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1listings'
+  /v1/provider/listings/{id}:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1listings~1{id}'
+  /v1/provider/listings/{id}/statistics:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1listings~1{id}~1statistics'
+  /v1/provider/bookings:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings'
+  /v1/provider/bookings/calendar:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings~1calendar'
+  /v1/provider/bookings/{id}:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings~1{id}'
+  /v1/provider/bookings/{id}/accept:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings~1{id}~1accept'
+  /v1/provider/bookings/{id}/reject:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings~1{id}~1reject'
+  /v1/provider/bookings/{id}/complete:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1bookings~1{id}~1complete'
+  /v1/provider/earnings:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1earnings'
+  /v1/provider/earnings/transactions:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1earnings~1transactions'
+  /v1/provider/earnings/payouts:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1earnings~1payouts'
+  /v1/provider/earnings/request-payout:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1earnings~1request-payout'
+  /v1/provider/earnings/analytics:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1earnings~1analytics'
+  /v1/provider/dashboard:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1dashboard'
+  /v1/provider/dashboard/recent-bookings:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1dashboard~1recent-bookings'
+  /v1/provider/dashboard/recent-reviews:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1dashboard~1recent-reviews'
+  /v1/provider/dashboard/performance:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1dashboard~1performance'
+  /v1/provider/dashboard/charts/earnings:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1dashboard~1charts~1earnings'
+  /v1/provider/reviews:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1reviews'
+  /v1/provider/reviews/statistics:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1reviews~1statistics'
+  /v1/provider/reviews/{id}:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1reviews~1{id}'
+  /v1/provider/reviews/{id}/respond:
+    $ref: './domains/provider.yaml#/paths/~1v1~1provider~1reviews~1{id}~1respond'
+  /v1/stays:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1stays'
+  /v1/stays/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1stays~1{id}'
+  /v1/stays/{id}/book:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1stays~1{id}~1book'
+  /v1/my-stays-bookings:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-stays-bookings'
+  /v1/vehicles:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1vehicles'
+  /v1/vehicles/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1vehicles~1{id}'
+  /v1/vehicles/{id}/test-drive:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1vehicles~1{id}~1test-drive'
+  /v1/vehicles/{id}/offer:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1vehicles~1{id}~1offer'
+  /v1/my-vehicle-bookings:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-vehicle-bookings'
+  /v1/taxi/request:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1taxi~1request'
+  /v1/taxi/rides/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1taxi~1rides~1{id}'
+  /v1/taxi/rides/{id}/cancel:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1taxi~1rides~1{id}~1cancel'
+  /v1/taxi/rides/{id}/rate:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1taxi~1rides~1{id}~1rate'
+  /v1/my-taxi-rides:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-taxi-rides'
+  /v1/events:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1events'
+  /v1/events/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1events~1{id}'
+  /v1/events/{id}/buy-ticket:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1events~1{id}~1buy-ticket'
+  /v1/my-event-tickets:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-event-tickets'
+  /v1/properties:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1properties'
+  /v1/properties/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1properties~1{id}'
+  /v1/properties/{id}/inquiry:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1properties~1{id}~1inquiry'
+  /v1/my-property-inquiries:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-property-inquiries'
+  /v1/experiences:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1experiences'
+  /v1/experiences/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1experiences~1{id}'
+  /v1/experiences/{id}/book:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1experiences~1{id}~1book'
+  /v1/my-experience-bookings:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-experience-bookings'
+  /v1/social/feed:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1feed'
+  /v1/social/posts:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1posts'
+  /v1/social/posts/{id}/like:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1posts~1{id}~1like'
+  /v1/social/posts/{id}/comment:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1posts~1{id}~1comment'
+  /v1/social/conversations:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1conversations'
+  /v1/social/conversations/{id}/message:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1social~1conversations~1{id}~1message'
+  /v1/sme:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1sme'
+  /v1/sme/{id}:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1sme~1{id}'
+  /v1/sme/{id}/products:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1sme~1{id}~1products'
+  /v1/sme/{id}/contact:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1sme~1{id}~1contact'
+  /v1/reviews:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1reviews'
+  /v1/my-reviews:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1my-reviews'
+  /v1/wallet:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1wallet'
+  /v1/wallet/top-up:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1wallet~1top-up'
+  /v1/wallet/withdraw:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1wallet~1withdraw'
+  /v1/wallet/transfer:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1wallet~1transfer'
+  /v1/subscriptions:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1subscriptions'
+  /v1/subscriptions/{id}/cancel:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1subscriptions~1{id}~1cancel'
+  /v1/subscriptions/{id}/renew:
+    $ref: './domains/marketplace.yaml#/paths/~1v1~1subscriptions~1{id}~1renew'
+  /v1/register:
+    $ref: './domains/auth.yaml#/paths/~1v1~1register'
+  /v1/login:
+    $ref: './domains/auth.yaml#/paths/~1v1~1login'
+  /v1/logout:
+    $ref: './domains/auth.yaml#/paths/~1v1~1logout'
+  /v1/me:
+    $ref: './domains/auth.yaml#/paths/~1v1~1me'
+  /v1/refresh-token:
+    $ref: './domains/auth.yaml#/paths/~1v1~1refresh-token'
+components:
+  $ref: '../swagger.yaml#/components'
+security:
+  - bearerAuth: []

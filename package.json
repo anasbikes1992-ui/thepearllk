@@ -1,0 +1,10 @@
+{
+  "name": "pearlhub-api-docs",
+  "private": true,
+  "scripts": {
+    "openapi:build": "powershell -ExecutionPolicy Bypass -File ./scripts/build-openapi.ps1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^1.18.0"
+  }
+}

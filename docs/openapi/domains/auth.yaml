@@ -1,0 +1,11 @@
+﻿paths:
+  /v1/register:
+    $ref: '../../swagger.yaml#/paths/~1v1~1register'
+  /v1/login:
+    $ref: '../../swagger.yaml#/paths/~1v1~1login'
+  /v1/logout:
+    $ref: '../../swagger.yaml#/paths/~1v1~1logout'
+  /v1/me:
+    $ref: '../../swagger.yaml#/paths/~1v1~1me'
+  /v1/refresh-token:
+    $ref: '../../swagger.yaml#/paths/~1v1~1refresh-token'

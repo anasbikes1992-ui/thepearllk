@@ -1,0 +1,91 @@
+﻿paths:
+  /v1/stays:
+    $ref: '../../swagger.yaml#/paths/~1v1~1stays'
+  /v1/stays/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1stays~1{id}'
+  /v1/stays/{id}/book:
+    $ref: '../../swagger.yaml#/paths/~1v1~1stays~1{id}~1book'
+  /v1/my-stays-bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-stays-bookings'
+  /v1/vehicles:
+    $ref: '../../swagger.yaml#/paths/~1v1~1vehicles'
+  /v1/vehicles/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1vehicles~1{id}'
+  /v1/vehicles/{id}/test-drive:
+    $ref: '../../swagger.yaml#/paths/~1v1~1vehicles~1{id}~1test-drive'
+  /v1/vehicles/{id}/offer:
+    $ref: '../../swagger.yaml#/paths/~1v1~1vehicles~1{id}~1offer'
+  /v1/my-vehicle-bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-vehicle-bookings'
+  /v1/taxi/request:
+    $ref: '../../swagger.yaml#/paths/~1v1~1taxi~1request'
+  /v1/taxi/rides/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1taxi~1rides~1{id}'
+  /v1/taxi/rides/{id}/cancel:
+    $ref: '../../swagger.yaml#/paths/~1v1~1taxi~1rides~1{id}~1cancel'
+  /v1/taxi/rides/{id}/rate:
+    $ref: '../../swagger.yaml#/paths/~1v1~1taxi~1rides~1{id}~1rate'
+  /v1/my-taxi-rides:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-taxi-rides'
+  /v1/events:
+    $ref: '../../swagger.yaml#/paths/~1v1~1events'
+  /v1/events/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1events~1{id}'
+  /v1/events/{id}/buy-ticket:
+    $ref: '../../swagger.yaml#/paths/~1v1~1events~1{id}~1buy-ticket'
+  /v1/my-event-tickets:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-event-tickets'
+  /v1/properties:
+    $ref: '../../swagger.yaml#/paths/~1v1~1properties'
+  /v1/properties/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1properties~1{id}'
+  /v1/properties/{id}/inquiry:
+    $ref: '../../swagger.yaml#/paths/~1v1~1properties~1{id}~1inquiry'
+  /v1/my-property-inquiries:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-property-inquiries'
+  /v1/experiences:
+    $ref: '../../swagger.yaml#/paths/~1v1~1experiences'
+  /v1/experiences/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1experiences~1{id}'
+  /v1/experiences/{id}/book:
+    $ref: '../../swagger.yaml#/paths/~1v1~1experiences~1{id}~1book'
+  /v1/my-experience-bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-experience-bookings'
+  /v1/social/feed:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1feed'
+  /v1/social/posts:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1posts'
+  /v1/social/posts/{id}/like:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1posts~1{id}~1like'
+  /v1/social/posts/{id}/comment:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1posts~1{id}~1comment'
+  /v1/social/conversations:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1conversations'
+  /v1/social/conversations/{id}/message:
+    $ref: '../../swagger.yaml#/paths/~1v1~1social~1conversations~1{id}~1message'
+  /v1/sme:
+    $ref: '../../swagger.yaml#/paths/~1v1~1sme'
+  /v1/sme/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1sme~1{id}'
+  /v1/sme/{id}/products:
+    $ref: '../../swagger.yaml#/paths/~1v1~1sme~1{id}~1products'
+  /v1/sme/{id}/contact:
+    $ref: '../../swagger.yaml#/paths/~1v1~1sme~1{id}~1contact'
+  /v1/reviews:
+    $ref: '../../swagger.yaml#/paths/~1v1~1reviews'
+  /v1/my-reviews:
+    $ref: '../../swagger.yaml#/paths/~1v1~1my-reviews'
+  /v1/wallet:
+    $ref: '../../swagger.yaml#/paths/~1v1~1wallet'
+  /v1/wallet/top-up:
+    $ref: '../../swagger.yaml#/paths/~1v1~1wallet~1top-up'
+  /v1/wallet/withdraw:
+    $ref: '../../swagger.yaml#/paths/~1v1~1wallet~1withdraw'
+  /v1/wallet/transfer:
+    $ref: '../../swagger.yaml#/paths/~1v1~1wallet~1transfer'
+  /v1/subscriptions:
+    $ref: '../../swagger.yaml#/paths/~1v1~1subscriptions'
+  /v1/subscriptions/{id}/cancel:
+    $ref: '../../swagger.yaml#/paths/~1v1~1subscriptions~1{id}~1cancel'
+  /v1/subscriptions/{id}/renew:
+    $ref: '../../swagger.yaml#/paths/~1v1~1subscriptions~1{id}~1renew'

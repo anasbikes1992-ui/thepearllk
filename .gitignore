@@ -1,0 +1,44 @@
+# Node modules
+node_modules/
+
+# Composer vendor
+vendor/
+
+# Laravel environment files
+.env
+.env.*
+
+# Laravel cache and logs
+storage/
+bootstrap/cache/
+.phpunit.cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Coverage
+coverage/
+
+# Misc
+*.log
+*.pid
+*.seed
+*.sqlite
+
+# Ignore local test artifacts
+*.local
+
+# Ignore build outputs
+/build/
+/dist/
+
+# Ignore personal files
+*.swp
+*.bak

@@ -1,0 +1,1969 @@
+openapi: 3.0.3
+info:
+  title: PearlHub API
+  version: 1.0.0
+  description: Complete Swagger documentation for PearlHub Laravel API v1.
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Local development
+  - url: https://api.pearlhub.lk/api
+    description: Production
+tags:
+  - name: Auth
+  - name: Stays
+  - name: Vehicles
+  - name: Taxi
+  - name: Events
+  - name: Properties
+  - name: Experiences
+  - name: Social
+  - name: SME
+  - name: Reviews
+  - name: Wallet
+  - name: Subscriptions
+  - name: Provider
+  - name: Admin
+paths:
+  /v1/register:
+    post:
+      tags: [Auth]
+      summary: Register user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, phone, password, password_confirmation, role]
+              properties:
+                name: { type: string, maxLength: 255 }
+                email: { type: string, format: email }
+                phone: { type: string }
+                password: { type: string, minLength: 8 }
+                password_confirmation: { type: string }
+                role:
+                  type: string
+                  enum: [customer, provider, admin]
+                language:
+                  type: string
+                  enum: [en, si, ta, zh, hi, ar, fr, de]
+      responses:
+        '201': { $ref: '#/components/responses/Success' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/login:
+    post:
+      tags: [Auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [login, password]
+              properties:
+                login: { type: string, description: Email or phone }
+                password: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/logout:
+    post:
+      tags: [Auth]
+      summary: Logout user
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me:
+    get:
+      tags: [Auth]
+      summary: Current user profile
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/refresh-token:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/stays:
+    get:
+      tags: [Stays]
+      summary: List stays
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - name: guests
+          in: query
+          schema: { type: integer }
+        - name: categories
+          in: query
+          schema:
+            type: array
+            items: { type: string, format: uuid }
+        - name: amenities
+          in: query
+          schema:
+            type: array
+            items: { type: string }
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [newest, price_asc, price_desc, rating]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/stays/{id}:
+    get:
+      tags: [Stays]
+      summary: Stay detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/stays/{id}/book:
+    post:
+      tags: [Stays]
+      summary: Book stay
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [check_in, check_out, guests]
+              properties:
+                check_in: { type: string, format: date }
+                check_out: { type: string, format: date }
+                guests: { type: integer, minimum: 1 }
+                airport_transfer: { type: boolean }
+                special_requests: { type: string, maxLength: 1000 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-stays-bookings:
+    get:
+      tags: [Stays]
+      summary: My stay bookings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/vehicles:
+    get:
+      tags: [Vehicles]
+      summary: List vehicles
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - name: vehicle_type
+          in: query
+          schema: { type: string }
+        - name: transmission
+          in: query
+          schema: { type: string }
+        - name: fuel_type
+          in: query
+          schema: { type: string }
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - name: min_year
+          in: query
+          schema: { type: integer }
+        - name: max_mileage
+          in: query
+          schema: { type: integer }
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [newest, price_asc, price_desc, year_desc, mileage_asc]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/vehicles/{id}:
+    get:
+      tags: [Vehicles]
+      summary: Vehicle detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/vehicles/{id}/test-drive:
+    post:
+      tags: [Vehicles]
+      summary: Request test drive
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [test_drive_date, preferred_time, driver_license_number]
+              properties:
+                test_drive_date: { type: string, format: date }
+                preferred_time: { type: string }
+                driver_license_number: { type: string }
+                message: { type: string, maxLength: 500 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/vehicles/{id}/offer:
+    post:
+      tags: [Vehicles]
+      summary: Make purchase offer
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [offer_price, deposit_amount]
+              properties:
+                offer_price: { type: number, minimum: 0 }
+                deposit_amount: { type: number, minimum: 0 }
+                message: { type: string, maxLength: 1000 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-vehicle-bookings:
+    get:
+      tags: [Vehicles]
+      summary: My vehicle bookings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/taxi/request:
+    post:
+      tags: [Taxi]
+      summary: Request taxi ride
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pickup_lat, pickup_lng, pickup_address, dropoff_lat, dropoff_lng, dropoff_address, vehicle_type, passengers, payment_method]
+              properties:
+                pickup_lat: { type: number }
+                pickup_lng: { type: number }
+                pickup_address: { type: string }
+                dropoff_lat: { type: number }
+                dropoff_lng: { type: number }
+                dropoff_address: { type: string }
+                vehicle_type: { type: string, enum: [auto, car, van, tuk] }
+                passengers: { type: integer, minimum: 1, maximum: 8 }
+                payment_method: { type: string, enum: [cash, card, wallet] }
+                special_requests: { type: string, maxLength: 500 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/taxi/rides/{id}:
+    get:
+      tags: [Taxi]
+      summary: Ride detail
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/taxi/rides/{id}/cancel:
+    post:
+      tags: [Taxi]
+      summary: Cancel ride
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/taxi/rides/{id}/rate:
+    post:
+      tags: [Taxi]
+      summary: Rate ride
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/my-taxi-rides:
+    get:
+      tags: [Taxi]
+      summary: My taxi rides
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/events:
+    get:
+      tags: [Events]
+      summary: List events
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - name: category
+          in: query
+          schema: { type: string, format: uuid }
+        - name: from_date
+          in: query
+          schema: { type: string, format: date }
+        - name: to_date
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: free_only
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [date, popular, newest] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/events/{id}:
+    get:
+      tags: [Events]
+      summary: Event detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/events/{id}/buy-ticket:
+    post:
+      tags: [Events]
+      summary: Buy event ticket
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ticket_type_id, quantity]
+              properties:
+                ticket_type_id: { type: string, format: uuid }
+                quantity: { type: integer, minimum: 1, maximum: 10 }
+                attendee_details:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name: { type: string }
+                      email: { type: string, format: email }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-event-tickets:
+    get:
+      tags: [Events]
+      summary: My event tickets
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/properties:
+    get:
+      tags: [Properties]
+      summary: List properties
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - name: type
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - name: bedrooms
+          in: query
+          schema: { type: integer }
+        - name: min_land_size
+          in: query
+          schema: { type: number }
+        - name: verified_only
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [newest, price_asc, price_desc] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/properties/{id}:
+    get:
+      tags: [Properties]
+      summary: Property detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/properties/{id}/inquiry:
+    post:
+      tags: [Properties]
+      summary: Send property inquiry
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 2000 }
+                viewing_preferences: { type: string }
+                financing_status:
+                  type: string
+                  enum: [pre_approved, pending, cash_buyer, exploring]
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-property-inquiries:
+    get:
+      tags: [Properties]
+      summary: My property inquiries
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/experiences:
+    get:
+      tags: [Experiences]
+      summary: List experiences
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - name: category
+          in: query
+          schema: { type: string, format: uuid }
+        - name: min_duration
+          in: query
+          schema: { type: number }
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: languages
+          in: query
+          schema:
+            type: array
+            items: { type: string }
+        - name: group_size
+          in: query
+          schema: { type: integer }
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [popular, price_asc, price_desc, rating, newest]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/experiences/{id}:
+    get:
+      tags: [Experiences]
+      summary: Experience detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/experiences/{id}/book:
+    post:
+      tags: [Experiences]
+      summary: Book experience
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_date, participants]
+              properties:
+                booking_date: { type: string, format: date }
+                start_time: { type: string, example: '09:30' }
+                participants: { type: integer, minimum: 1 }
+                participant_details:
+                  type: array
+                  items: { type: object }
+                special_requests: { type: string, maxLength: 1000 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-experience-bookings:
+    get:
+      tags: [Experiences]
+      summary: My experience bookings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/social/feed:
+    get:
+      tags: [Social]
+      summary: Social feed
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/social/posts:
+    post:
+      tags: [Social]
+      summary: Create social post
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [post_type]
+              properties:
+                caption: { type: string, maxLength: 2200 }
+                post_type: { type: string, enum: [photo, video, text, carousel] }
+                media_urls:
+                  type: array
+                  items: { type: string, format: uri }
+                location_name: { type: string }
+                tagged_users:
+                  type: array
+                  items: { type: string, format: uuid }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/social/posts/{id}/like:
+    post:
+      tags: [Social]
+      summary: Like post
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/social/posts/{id}/comment:
+    post:
+      tags: [Social]
+      summary: Comment post
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string, maxLength: 500 }
+                parent_id: { type: string, format: uuid }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/social/conversations:
+    get:
+      tags: [Social]
+      summary: My conversations
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/social/conversations/{id}/message:
+    post:
+      tags: [Social]
+      summary: Send conversation message
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, message_type]
+              properties:
+                content: { type: string, maxLength: 5000 }
+                message_type: { type: string, enum: [text, image, video, audio] }
+                media_url: { type: string, format: uri }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/sme:
+    get:
+      tags: [SME]
+      summary: List SME businesses
+      parameters:
+        - $ref: '#/components/parameters/search'
+        - name: category
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/radius'
+        - name: premium_only
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [newest, rating, popular] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/sme/{id}:
+    get:
+      tags: [SME]
+      summary: SME detail
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/sme/{id}/products:
+    get:
+      tags: [SME]
+      summary: SME products
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/sme/{id}/contact:
+    post:
+      tags: [SME]
+      summary: Contact SME business
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject, message, contact_method]
+              properties:
+                subject: { type: string, maxLength: 200 }
+                message: { type: string, maxLength: 2000 }
+                contact_method: { type: string, enum: [email, phone, whatsapp] }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/reviews:
+    post:
+      tags: [Reviews]
+      summary: Create review
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reviewable_type, reviewable_id, reviewee_id, rating]
+              properties:
+                reviewable_type: { type: string }
+                reviewable_id: { type: string, format: uuid }
+                reviewee_id: { type: string, format: uuid }
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string, maxLength: 1000 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/my-reviews:
+    get:
+      tags: [Reviews]
+      summary: My reviews
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/wallet:
+    get:
+      tags: [Wallet]
+      summary: Wallet details
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/wallet/top-up:
+    post:
+      tags: [Wallet]
+      summary: Wallet top-up
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, payment_method]
+              properties:
+                amount: { type: number, minimum: 100, maximum: 100000 }
+                payment_method: { type: string, enum: [card, bank_transfer] }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/wallet/withdraw:
+    post:
+      tags: [Wallet]
+      summary: Withdraw from wallet
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, bank_account_id]
+              properties:
+                amount: { type: number, minimum: 1000, maximum: 500000 }
+                bank_account_id: { type: string, format: uuid }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/wallet/transfer:
+    post:
+      tags: [Wallet]
+      summary: Transfer wallet funds
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipient_id, amount]
+              properties:
+                recipient_id: { type: string, format: uuid }
+                amount: { type: number, minimum: 100, maximum: 100000 }
+                description: { type: string, maxLength: 200 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/subscriptions:
+    get:
+      tags: [Subscriptions]
+      summary: List subscriptions
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+    post:
+      tags: [Subscriptions]
+      summary: Create subscription
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subscribable_type, plan_name, payment_method]
+              properties:
+                subscribable_type:
+                  type: string
+                  enum: [vehicle, experience, sme_premium, social_premium]
+                subscribable_id: { type: string, format: uuid }
+                plan_name: { type: string }
+                payment_method: { type: string, enum: [card, wallet] }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/subscriptions/{id}/cancel:
+    post:
+      tags: [Subscriptions]
+      summary: Cancel subscription
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/subscriptions/{id}/renew:
+    post:
+      tags: [Subscriptions]
+      summary: Renew subscription
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/listings:
+    get:
+      tags: [Provider]
+      summary: Provider listings
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string }
+        - name: category_id
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/perPage'
+        - $ref: '#/components/parameters/sortBy'
+        - $ref: '#/components/parameters/sortOrder'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Provider]
+      summary: Create provider listing
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vertical_id, category_id, title, description, price, location, latitude, longitude]
+              properties:
+                vertical_id: { type: string, format: uuid }
+                category_id: { type: string, format: uuid }
+                title: { type: string, maxLength: 255 }
+                description: { type: string }
+                price: { type: number, minimum: 0 }
+                location: { type: string }
+                latitude: { type: number }
+                longitude: { type: number }
+                max_guests: { type: integer }
+                bedrooms: { type: integer }
+                bathrooms: { type: integer }
+                images:
+                  type: array
+                  items: { type: string, format: uri }
+                amenities:
+                  type: array
+                  items: { type: string }
+                availability:
+                  type: array
+                  items: { type: object }
+                metadata:
+                  type: object
+                  additionalProperties: true
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /v1/provider/listings/{id}:
+    get:
+      tags: [Provider]
+      summary: Provider listing detail
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Provider]
+      summary: Update provider listing
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+    delete:
+      tags: [Provider]
+      summary: Delete provider listing
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/listings/{id}/statistics:
+    get:
+      tags: [Provider]
+      summary: Listing statistics
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/bookings:
+    get:
+      tags: [Provider]
+      summary: Provider bookings
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string }
+        - name: listing_id
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/search'
+        - name: start_date
+          in: query
+          schema: { type: string, format: date }
+        - name: end_date
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/perPage'
+        - $ref: '#/components/parameters/sortBy'
+        - $ref: '#/components/parameters/sortOrder'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/provider/bookings/calendar:
+    get:
+      tags: [Provider]
+      summary: Bookings calendar
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/bookings/{id}:
+    get:
+      tags: [Provider]
+      summary: Booking detail
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/bookings/{id}/accept:
+    post:
+      tags: [Provider]
+      summary: Accept booking
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/provider/bookings/{id}/reject:
+    post:
+      tags: [Provider]
+      summary: Reject booking
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/bookings/{id}/complete:
+    post:
+      tags: [Provider]
+      summary: Complete booking
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/earnings:
+    get:
+      tags: [Provider]
+      summary: Earnings summary
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/earnings/transactions:
+    get:
+      tags: [Provider]
+      summary: Earning transactions
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: start_date
+          in: query
+          schema: { type: string, format: date }
+        - name: end_date
+          in: query
+          schema: { type: string, format: date }
+        - name: listing_id
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/provider/earnings/payouts:
+    get:
+      tags: [Provider]
+      summary: Provider payouts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/provider/earnings/request-payout:
+    post:
+      tags: [Provider]
+      summary: Request payout
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, bank_account_id]
+              properties:
+                amount: { type: number }
+                bank_account_id: { type: string, format: uuid }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/provider/earnings/analytics:
+    get:
+      tags: [Provider]
+      summary: Earnings analytics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/dashboard:
+    get:
+      tags: [Provider]
+      summary: Provider dashboard
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/dashboard/recent-bookings:
+    get:
+      tags: [Provider]
+      summary: Dashboard recent bookings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/dashboard/recent-reviews:
+    get:
+      tags: [Provider]
+      summary: Dashboard recent reviews
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/dashboard/performance:
+    get:
+      tags: [Provider]
+      summary: Dashboard performance metrics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/dashboard/charts/earnings:
+    get:
+      tags: [Provider]
+      summary: Dashboard earnings chart
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/reviews:
+    get:
+      tags: [Provider]
+      summary: Provider reviews
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: rating
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 5 }
+        - name: listing_id
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/search'
+        - name: responded
+          in: query
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/provider/reviews/statistics:
+    get:
+      tags: [Provider]
+      summary: Provider review statistics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/reviews/{id}:
+    get:
+      tags: [Provider]
+      summary: Provider review detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/provider/reviews/{id}/respond:
+    post:
+      tags: [Provider]
+      summary: Respond to review
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [response]
+              properties:
+                response: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/admin/users:
+    get:
+      tags: [Admin]
+      summary: List users
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, enum: [customer, provider, admin] }
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, suspended, banned] }
+        - name: verified
+          in: query
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/sortBy'
+        - $ref: '#/components/parameters/sortOrder'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/admin/users/{id}:
+    get:
+      tags: [Admin]
+      summary: User detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    put:
+      tags: [Admin]
+      summary: Update user
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    delete:
+      tags: [Admin]
+      summary: Delete user
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/admin/users/{id}/suspend:
+    post:
+      tags: [Admin]
+      summary: Suspend user
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/admin/users/{id}/unsuspend:
+    post:
+      tags: [Admin]
+      summary: Unsuspend user
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/users/{id}/ban:
+    post:
+      tags: [Admin]
+      summary: Ban user
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/users/{id}/verify-email:
+    post:
+      tags: [Admin]
+      summary: Verify user email
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/listings:
+    get:
+      tags: [Admin]
+      summary: List listings
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, active, inactive, suspended, rejected]
+        - name: vertical_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: category_id
+          in: query
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/sortBy'
+        - $ref: '#/components/parameters/sortOrder'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/admin/listings/{id}:
+    get:
+      tags: [Admin]
+      summary: Listing detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    delete:
+      tags: [Admin]
+      summary: Delete listing
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/listings/{id}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve listing
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/listings/{id}/reject:
+    post:
+      tags: [Admin]
+      summary: Reject listing
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/listings/{id}/suspend:
+    post:
+      tags: [Admin]
+      summary: Suspend listing
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/listings/{id}/reactivate:
+    post:
+      tags: [Admin]
+      summary: Reactivate listing
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/bookings:
+    get:
+      tags: [Admin]
+      summary: List bookings
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string }
+        - name: user_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: listing_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: start_date
+          in: query
+          schema: { type: string, format: date }
+        - name: end_date
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/admin/bookings/statistics:
+    get:
+      tags: [Admin]
+      summary: Booking statistics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/bookings/{id}:
+    get:
+      tags: [Admin]
+      summary: Booking detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/bookings/{id}/cancel:
+    post:
+      tags: [Admin]
+      summary: Cancel booking
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/admin/bookings/{id}/resolve-dispute:
+    post:
+      tags: [Admin]
+      summary: Resolve dispute
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resolution]
+              properties:
+                resolution: { type: string }
+                provider_compensation: { type: number }
+                customer_refund: { type: number }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/reviews:
+    get:
+      tags: [Admin]
+      summary: List reviews
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: rating
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 5 }
+        - name: flagged
+          in: query
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/admin/reviews/statistics:
+    get:
+      tags: [Admin]
+      summary: Review statistics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/reviews/{id}:
+    get:
+      tags: [Admin]
+      summary: Review detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    delete:
+      tags: [Admin]
+      summary: Delete review
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/reviews/{id}/flag:
+    post:
+      tags: [Admin]
+      summary: Flag review
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/reviews/{id}/unflag:
+    post:
+      tags: [Admin]
+      summary: Unflag review
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/payouts:
+    get:
+      tags: [Admin]
+      summary: List payouts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, processing, completed, rejected]
+        - name: user_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: start_date
+          in: query
+          schema: { type: string, format: date }
+        - name: end_date
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/search'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedList' }
+
+  /v1/admin/payouts/statistics:
+    get:
+      tags: [Admin]
+      summary: Payout statistics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/payouts/{id}:
+    get:
+      tags: [Admin]
+      summary: Payout detail
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/payouts/{id}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve payout
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/admin/payouts/{id}/reject:
+    post:
+      tags: [Admin]
+      summary: Reject payout
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/payouts/{id}/process:
+    post:
+      tags: [Admin]
+      summary: Process payout
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/payouts/{id}/complete:
+    post:
+      tags: [Admin]
+      summary: Complete payout
+      security: [{ bearerAuth: [] }]
+      parameters: [ { $ref: '#/components/parameters/idPath' } ]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/analytics/overview:
+    get:
+      tags: [Admin]
+      summary: Analytics overview
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: period
+          in: query
+          schema: { type: string, enum: [7days, 30days, 12months], default: 30days }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/analytics/revenue:
+    get:
+      tags: [Admin]
+      summary: Revenue analytics
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: period
+          in: query
+          schema: { type: string, enum: [7days, 30days, 12months], default: 12months }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/analytics/users:
+    get:
+      tags: [Admin]
+      summary: User analytics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/analytics/bookings:
+    get:
+      tags: [Admin]
+      summary: Booking analytics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/analytics/export:
+    get:
+      tags: [Admin]
+      summary: Export analytics
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: format
+          in: query
+          required: true
+          schema: { type: string, enum: [csv, pdf] }
+      responses:
+        '200':
+          description: Export file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+  /v1/admin/settings:
+    get:
+      tags: [Admin]
+      summary: List settings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    put:
+      tags: [Admin]
+      summary: Update settings
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [settings]
+              properties:
+                settings:
+                  type: array
+                  items:
+                    type: object
+                    required: [key, value]
+                    properties:
+                      key: { type: string }
+                      value: {}
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+  /v1/admin/settings/{key}:
+    get:
+      tags: [Admin]
+      summary: Get setting by key
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/settings/reset:
+    post:
+      tags: [Admin]
+      summary: Reset settings
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+  parameters:
+    idPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    search:
+      name: search
+      in: query
+      schema:
+        type: string
+    lat:
+      name: lat
+      in: query
+      schema:
+        type: number
+        format: double
+    lng:
+      name: lng
+      in: query
+      schema:
+        type: number
+        format: double
+    radius:
+      name: radius
+      in: query
+      schema:
+        type: number
+        default: 10
+    perPage:
+      name: per_page
+      in: query
+      schema:
+        type: integer
+        default: 15
+    sortBy:
+      name: sort_by
+      in: query
+      schema:
+        type: string
+        default: created_at
+    sortOrder:
+      name: sort_order
+      in: query
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: desc
+  schemas:
+    ApiEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+          nullable: true
+        data:
+          type: object
+          nullable: true
+          additionalProperties: true
+        errors:
+          type: object
+          nullable: true
+          additionalProperties: true
+    PaginatedEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/ApiEnvelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                current_page: { type: integer }
+                last_page: { type: integer }
+                per_page: { type: integer }
+                total: { type: integer }
+  responses:
+    Success:
+      description: Success response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    Created:
+      description: Resource created
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    PaginatedList:
+      description: Paginated list response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/PaginatedEnvelope'
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiEnvelope'

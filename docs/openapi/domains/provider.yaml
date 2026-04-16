@@ -1,0 +1,47 @@
+﻿paths:
+  /v1/provider/listings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1listings'
+  /v1/provider/listings/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1listings~1{id}'
+  /v1/provider/listings/{id}/statistics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1listings~1{id}~1statistics'
+  /v1/provider/bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings'
+  /v1/provider/bookings/calendar:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings~1calendar'
+  /v1/provider/bookings/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings~1{id}'
+  /v1/provider/bookings/{id}/accept:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings~1{id}~1accept'
+  /v1/provider/bookings/{id}/reject:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings~1{id}~1reject'
+  /v1/provider/bookings/{id}/complete:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1bookings~1{id}~1complete'
+  /v1/provider/earnings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1earnings'
+  /v1/provider/earnings/transactions:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1earnings~1transactions'
+  /v1/provider/earnings/payouts:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1earnings~1payouts'
+  /v1/provider/earnings/request-payout:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1earnings~1request-payout'
+  /v1/provider/earnings/analytics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1earnings~1analytics'
+  /v1/provider/dashboard:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1dashboard'
+  /v1/provider/dashboard/recent-bookings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1dashboard~1recent-bookings'
+  /v1/provider/dashboard/recent-reviews:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1dashboard~1recent-reviews'
+  /v1/provider/dashboard/performance:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1dashboard~1performance'
+  /v1/provider/dashboard/charts/earnings:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1dashboard~1charts~1earnings'
+  /v1/provider/reviews:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1reviews'
+  /v1/provider/reviews/statistics:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1reviews~1statistics'
+  /v1/provider/reviews/{id}:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1reviews~1{id}'
+  /v1/provider/reviews/{id}/respond:
+    $ref: '../../swagger.yaml#/paths/~1v1~1provider~1reviews~1{id}~1respond'
